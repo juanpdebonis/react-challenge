@@ -11,5 +11,5 @@
     "isolatedModules": true,
     "allowJs": true
   },
-  "include": ["server", "client"]
+  "include": ["server", "client", "shared"]
 }

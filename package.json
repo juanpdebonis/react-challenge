@@ -5,12 +5,17 @@
   "scripts": {
     "dev:server": "tsx watch server/index.ts",
     "dev:client": "vite",
+    "start": "tsx server/index.ts",
     "build:client": "vite build",
+    "typecheck": "tsc --noEmit",
     "preview": "vite preview",
-    "test": "tsx --test server/index.test.ts"
+    "test": "NODE_ENV=test tsx --test server/*.test.ts client/**/*.test.ts",
+    "validate": "npm run typecheck && npm test && npm run build:client",
+    "deploy": "docker compose up --build"
   },
   "dependencies": {
     "express": "^4.21.0",
+    "mongodb": "^7.3.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },
